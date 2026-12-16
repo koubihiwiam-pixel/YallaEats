@@ -1,7 +1,5 @@
 -- docker exec -it postgres psql -U postgres
-CREATE DATABASE yalla_eats;
-
--- docker exec -it postgres psql -U postgres -d yalla_eats
+-- docker exec -it postgres psql -U postgres -d appdb
 
 CREATE TYPE cuisine AS ENUM ('marocaine', 'italienne', 'streetfood', 'healthy', 'dessert');
 CREATE TYPE category AS ENUM ('Tajine', 'Couscous', 'Pastilla', 'Pizza', 'Burger', 'Salade', 'Dessert', 'Boisson');

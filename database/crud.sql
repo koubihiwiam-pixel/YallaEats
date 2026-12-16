@@ -15,4 +15,4 @@ UPDATE plats SET nombre_commandes = nombre_commandes + 1 WHERE id = 21;
 DELETE FROM plats WHERE id = 20;
 
 -- verifier qu'il n'existe pas
-SELECT * FROM plats WHERE id = 21;
+SELECT * FROM plats WHERE id = 20;
