@@ -1,4 +1,4 @@
-
+-- docker exec -it postgres psql -U postgres
 CREATE DATABASE yalla_eats;
 
 -- docker exec -it postgres psql -U postgres -d yalla_eats
