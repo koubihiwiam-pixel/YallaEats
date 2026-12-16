@@ -22,6 +22,6 @@ CREATE TABLE plats(
     calories INT,
     nombre_commandes INT CHECK(nombre_commandes >= 0) DEFAULT 0,
     date_ajout DATE DEFAULT CURRENT_DATE,
-    restaurant_id int NOT NULL,
+    restaurant_id INT NOT NULL,
     CONSTRAINT fk_restaurants_plats FOREIGN KEY (restaurant_id) REFERENCES restaurants (id) ON DELETE CASCADE
 );
