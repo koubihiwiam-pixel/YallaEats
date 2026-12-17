@@ -84,3 +84,35 @@ SELECT ROUND(SUM(temps_preparation)/60.0 , 2) AS total_temps FROM plats;
 
 -- Compter les plats du restaurant n°1.
 SELECT COUNT(*) AS nombre_total FROM plats WHERE restaurant_id = 1;
+
+
+-- ///////------------Niveau 5 — Regrouper---------------
+
+-- Compter les plats par catégorie.
+SELECT categorie, COUNT(*) AS nombre_plat_by_category FROM plats 
+GROUP BY categorie;
+
+-- Calculer les commandes par catégorie, de la plus à la moins commandée.
+SELECT categorie, SUM(nombre_commandes) AS total_commande 
+FROM plats
+GROUP BY categorie 
+ORDER BY total_commande DESC;
+
+
+-- Afficher les catégories contenant au moins 3 plats.
+SELECT categorie, COUNT(*) AS nombre_plat 
+FROM plats 
+GROUP BY categorie 
+HAVING COUNT(*) >= 3;
+
+
+-- Compter les plats par restaurant.
+SELECT restaurant_id, COUNT(*) AS nombre_plat 
+FROM plats 
+GROUP BY restaurant_id;
+
+-- Afficher les restaurants proposant au moins 5 plats.
+SELECT restaurant_id, COUNT(*) AS nombre_plats 
+FROM plats 
+GROUP BY restaurant_id
+HAVING COUNT(*) >= 5;
