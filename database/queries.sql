@@ -24,7 +24,7 @@ SELECT id, nom FROM plats WHERE restaurant_id = 2;
 SELECT * FROM plats WHERE temps_preparation >= 45;
 
 -- Afficher les plats entre 30 et 80 DH.
-SELECT * FROM plats WHERE prix > 30 AND prix < 80;
+SELECT * FROM plats WHERE prix BETWEEN 30 AND 80;
 
 -- Rechercher les plats contenant « poulet » dans leur nom.
 SELECT * FROM plats WHERE nom LIKE '%poulet%';
@@ -62,3 +62,25 @@ SELECT * FROM plats ORDER BY categorie, nom;
 SELECT * FROM plats 
 ORDER BY id DESC 
 LIMIT 10;
+
+
+
+-- ///////------------Niveau 4 — Calculer---------------
+
+-- Compter le nombre total de plats.
+SELECT COUNT (*) AS nombre_total FROM plats;
+
+-- Calculer le prix moyen avec 2 décimales.
+SELECT ROUND(AVG(prix),2) AS prix_moyen FROM plats;
+
+-- Afficher le prix minimum et maximum.
+SELECT MIN(prix) AS prix_minimum, MAX(prix) AS prix_maximum FROM plats;
+
+-- Calculer le nombre total de commandes.
+SELECT SUM(nombre_commandes) AS total_commande FROM plats;
+
+-- Calculer le temps total de préparation en heures.
+SELECT ROUND(SUM(temps_preparation)/60.0 , 2) AS total_temps FROM plats; 
+
+-- Compter les plats du restaurant n°1.
+SELECT COUNT(*) AS nombre_total FROM plats WHERE restaurant_id = 1;
