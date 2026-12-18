@@ -11,7 +11,11 @@ ON plats.restaurant_id =  restaurants.id
 GROUP BY nom_restaurant, restaurant_id;
 
 -- Afficher les restaurants sans aucun plat.
-
+SELECT restaurants.nom ,plats.id
+FROM restaurants 
+FULL JOIN plats 
+ON plats.restaurant_id =  restaurants.id
+WHERE plats.id IS NULL;
 
 -- Compter les plats par type de cuisine.
 SELECT COUNT(*), restaurants.typecuisine AS type_cuisine
